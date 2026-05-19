@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+title Diagrama de Clases - Capa de Dominio (Entities)
+
+class Residente {
+  - id: str
+  - nombre: str
+  - edad: int
+  - habitacion: str
+  - _activo: bool
+  + es_activo(): bool
+  + desactivar(): void
+}
+
+class SensorLectura {
+  - sensor_id: str
+  - residente_id: str
+  - tipo: TipoSensor
+  - valor: float
+  - timestamp: datetime
+  - unidad: str
+  + es_valor_normal(): bool
+}
+
+class Alerta {
+  - id: str
+  - residente_id: str
+  - tipo: TipoAlerta
+  - severidad: NivelSeveridad
+  - mensaje: str
+  - timestamp: datetime
+  - atendida: bool
+  + marcar_atendida(): void
+  + requiere_accion_inmediata(): bool
+}
+
+class TipoSensor {
+  <<enumeration>>
+  PULSO
+  TEMPERATURA_CORPORAL
+  TEMPERATURA_AMBIENTAL
+  CAIDA
+  MOVIMIENTO
+  PUERTA
+}
+
+class TipoAlerta {
+  <<enumeration>>
+  PULSO_ANOMALO
+  TEMPERATURA_EXTREMA
+  CAIDA_DETECTADA
+  AUSENCIA_MOVIMIENTO
+  PUERTA_ABIERTA
+}
+
+class NivelSeveridad {
+  <<enumeration>>
+  BAJA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+SensorLectura --> TipoSensor : tipo
+Alerta --> TipoAlerta : tipo
+Alerta --> NivelSeveridad : severidad
+
+note right of Residente : Entidad principal\nCiclo de vida completo
+note right of SensorLectura : Value Object con timestamp\nInmutable después de creada
+note right of Alerta : Entidad de dominio\nCon estado (atendida/notificada)
+@enduml

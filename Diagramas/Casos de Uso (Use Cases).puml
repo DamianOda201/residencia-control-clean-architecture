@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+title Diagrama de Clases - Casos de Uso (Application Layer)
+
+interface IAlertRepository {
+  + guardar(alerta: Alerta): bool
+  + obtener_todas(): List[Alerta]
+  + obtener_por_residente(id: str): List[Alerta]
+  + obtener_criticas(): List[Alerta]
+}
+
+class AgregarDatosResidente {
+  - alert_repository: IAlertRepository
+  - _lecturas_recibidas: int
+  + ejecutar(lectura: SensorLectura): bool
+  - _validar_lectura(lectura): bool
+  + obtener_estadisticas(): dict
+}
+
+class EvaluarUmbralesYGenerarAlerta {
+  - alert_repository: IAlertRepository
+  - UMBRALES: dict
+  - _alertas_generadas: int
+  + ejecutar(lectura: SensorLectura): Alerta
+  - _evaluar_pulso(lectura): Alerta
+  - _evaluar_temperatura_corporal(lectura): Alerta
+  - _evaluar_caida(lectura): Alerta
+  + obtener_estadisticas(): dict
+}
+
+class GestionPrioridadAlertas {
+  - alert_repository: IAlertRepository
+  - _alertas_procesadas: int
+  - _alertas_filtradas: int
+  + ejecutar(alertas: List[Alerta]): List[Alerta]
+  - _filtrar_duplicados(alertas): List[Alerta]
+  - _ordenar_por_prioridad(alertas): List[Alerta]
+  + obtener_alertas_criticas(alertas): List[Alerta]
+  + obtener_estadisticas(): dict
+}
+
+EvaluarUmbralesYGenerarAlerta ..> IAlertRepository : usa
+GestionPrioridadAlertas ..> IAlertRepository : usa
+AgregarDatosResidente ..> IAlertRepository : usa
+
+note right of AgregarDatosResidente : Valida y agrega\nlecturas de sensores
+note right of EvaluarUmbralesYGenerarAlerta : Evalúa contra umbrales\ny genera alertas
+note right of GestionPrioridadAlertas : Filtra duplicados\ny ordena por severidad
+@enduml

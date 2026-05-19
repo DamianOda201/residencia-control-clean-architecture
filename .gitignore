@@ -1,0 +1,44 @@
+# Archivos de entorno y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+.env
+
+# Archivos de logs generados por la aplicación
+*.log
+alertas_residencia.log
+
+# Archivos del enunciado y entregables previos (PDFs y txts generados)
+*.pdf
+enunciado.txt
+entregable1.txt
+extract_pdf.py
+
+# Entornos de desarrollo e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db

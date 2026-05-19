@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+title Diagrama de Capas - Centro de Control (Clean Architecture)
+
+rectangle "Frameworks & Drivers" as Layer4 {
+  rectangle "Main.py\n(Punto de entrada)" as Main
+  rectangle "Config.py" as Config
+  rectangle "Simuladores:\n- SensorPulso\n- SensorTemp\n- SensorCaida" as Simuladores
+  rectangle "Notificadores:\n- ConsoleNotifier\n- LogFileNotifier" as Notificadores
+  rectangle "InMemoryRepository" as Repo
+}
+
+rectangle "Interface Adapters" as Layer3 {
+  rectangle "ISensorReader" as ISensor
+  rectangle "IAlertNotifier" as INotifier
+  rectangle "IAlertRepository" as IRepo
+  rectangle "Controladores\n(CentroControlResidencia)" as Controllers
+}
+
+rectangle "Application Business Rules\n(Casos de Uso)" as Layer2 {
+  rectangle "AgregarDatosResidente" as UC1
+  rectangle "EvaluarUmbralesYGenerarAlerta" as UC2
+  rectangle "GestionPrioridadAlertas" as UC3
+}
+
+rectangle "Enterprise Business Rules\n(Entities)" as Layer1 {
+  rectangle "Residente" as Ent1
+  rectangle "SensorLectura" as Ent2
+  rectangle "Alerta" as Ent3
+  rectangle "Enums:\n- TipoSensor\n- TipoAlerta\n- NivelSeveridad" as Enums
+}
+
+Layer4 -down-> Layer3 : Implementan
+Layer3 -down-> Layer2 : Usan interfaces
+Layer2 -down-> Layer1 : Manipulan entidades
+Layer1 -[hidden]-> Layer2
+Layer2 -[hidden]-> Layer3
+Layer3 -[hidden]-> Layer4
+
+note right of Layer1 : Reglas de negocio puras\nSin dependencias externas
+note right of Layer2 : Lógica de aplicación\nIndependiente de infraestructura
+note right of Layer3 : Adaptación de datos\nProtocolos a dominio
+note right of Layer4 : Herramientas concretas\nSimulación, logs, UI
+@enduml

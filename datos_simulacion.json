@@ -1,0 +1,57 @@
+{
+  "configuracion": {
+    "frecuencia_muestreo_segundos": 2,
+    "duracion_simulacion_segundos": 30,
+    "archivo_log": "alertas_residencia.log"
+  },
+  "residentes": [
+    {
+      "id": "RES-001",
+      "nombre": "María González",
+      "edad": 78,
+      "habitacion": "101",
+      "condiciones": ["Hipertensión", "Diabetes tipo 2"]
+    },
+    {
+      "id": "RES-002",
+      "nombre": "Carlos Rodríguez",
+      "edad": 82,
+      "habitacion": "102",
+      "condiciones": ["Arritmia cardíaca"]
+    },
+    {
+      "id": "RES-003",
+      "nombre": "Ana Martínez",
+      "edad": 75,
+      "habitacion": "103",
+      "condiciones": ["Ninguna"]
+    }
+  ],
+  "sensores": {
+    "pulso": {
+      "tipo": "PULSO",
+      "unidad": "bpm",
+      "rango_normal": {"min": 50, "max": 120},
+      "frecuencia_muestreo": 2
+    },
+    "temperatura": {
+      "tipo": "TEMPERATURA_CORPORAL",
+      "unidad": "°C",
+      "rango_normal": {"min": 35.0, "max": 38.0},
+      "frecuencia_muestreo": 30
+    },
+    "caida": {
+      "tipo": "CAIDA",
+      "unidad": "boolean",
+      "frecuencia_muestreo": 1
+    }
+  },
+  "umbrales_alerta": {
+    "pulso_bajo_critico": 50,
+    "pulso_alto_alto": 120,
+    "pulso_alto_critico": 140,
+    "temperatura_baja": 35.0,
+    "temperatura_alta": 38.0,
+    "temperatura_critica": 39.0
+  }
+}
